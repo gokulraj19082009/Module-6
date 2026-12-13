@@ -30,6 +30,47 @@ To create an **abstract class** named `Shape` with an **abstract method** `calcu
 
 ## 💻 Program
 
+File: [`Question-1.py`](./Question-1.py)
+
+```python
+from abc import ABC, abstractmethod
+import math
+
+
+class Shape(ABC):
+    @abstractmethod
+    def calculate_area(self):
+        pass
+
+
+class Rectangle(Shape):
+    def __init__(self, length=10, breadth=5):
+        self.length = length
+        self.breadth = breadth
+
+    def calculate_area(self):
+        return self.length * self.breadth
+
+
+class Circle(Shape):
+    def __init__(self, radius=7):
+        self.radius = radius
+
+    def calculate_area(self):
+        return round(math.pi * self.radius * self.radius, 2)
+
+
+rect = Rectangle()
+circ = Circle()
+
+print(f"Area of Rectangle (length={rect.length}, breadth={rect.breadth}): {rect.calculate_area()}")
+print(f"Area of Circle (radius={circ.radius}): {circ.calculate_area()}")
+```
+
 ## Output
 
+![Question-1.py Output](./screenshots/Question-1.png)
+
 ## Result
+
+Thus, the Python program demonstrating abstraction using an abstract base class `Shape` and its subclasses `Rectangle` and `Circle` was executed and verified successfully.
